@@ -1,0 +1,7 @@
+@import url("/etc/xdg/waybar/style.css");
+
+#custom-uptime,
+#custom-netspeed {
+    padding: 0 10px;
+    color: #ffffff;
+}

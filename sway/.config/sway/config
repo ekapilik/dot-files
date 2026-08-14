@@ -65,8 +65,8 @@ bindsym XF86AudioPlay        exec playerctl play-pause
 bindsym XF86AudioNext        exec playerctl next
 bindsym XF86AudioPrev        exec playerctl previous
 
-# Screenshot — select region, save to ~/Pictures
-bindsym Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+# Screenshot — select region, save to ~/Pictures/screenshots
+bindsym Print exec mkdir -p ~/Pictures/screenshots && grim -g "$(slurp)" ~/Pictures/screenshots/screenshot-$(date +%Y%m%d-%H%M%S).png
 
 # Lock / suspend
 bindsym $mod+l             exec swaylock -f -i ~/Pictures/wallpaper/lock.png

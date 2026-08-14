@@ -3,10 +3,27 @@
     "position": "top",
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["sway/window"],
-    "modules-right": ["tray", "pulseaudio", "network", "battery", "custom/clock"],
+    "modules-right": ["tray", "pulseaudio", "network", "custom/netspeed", "cpu", "memory", "custom/uptime", "battery", "custom/clock"],
 
     "sway/workspaces": {
         "disable-scroll": true
+    },
+
+    "cpu": {
+        "format": "󰻠 {usage}%",
+        "interval": 5
+    },
+
+    "memory": {
+        "format": "󰍛 {percentage}% 󰾴 {swapPercentage}%",
+        "interval": 5
+    },
+
+    "custom/uptime": {
+        "exec": "~/.config/waybar/scripts/uptime.sh",
+        "interval": 60,
+        "format": "󰅐 {}",
+        "tooltip": true
     },
 
     "tray": {
@@ -25,6 +42,12 @@
         "format-disconnected": "󰤭",
         "on-click": "nm-connection-editor",
         "tooltip-format": "{ipAddr}"
+    },
+
+    "custom/netspeed": {
+        "exec": "~/.config/waybar/scripts/netspeed.sh",
+        "return-type": "json",
+        "format": "{}"
     },
 
     "battery": {

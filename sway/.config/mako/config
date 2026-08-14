@@ -1,0 +1,7 @@
+default-timeout=5000
+
+[urgency=critical]
+background-color=#cc2222
+text-color=#ffffff
+border-color=#ff4444
+default-timeout=0

@@ -1,0 +1,6 @@
+[Unit]
+Description=Notify when Claude's tmp dir grows too large
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/claude-tmp-alert

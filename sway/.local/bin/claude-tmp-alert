@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Notify once per threshold as Claude's tmp dir grows through 16/32/48 GiB.
+set -euo pipefail
+
+DIR="${CLAUDE_TMP_ALERT_DIR:-$HOME/.claude-tmp}"
+STATE_FILE="${CLAUDE_TMP_ALERT_STATE_FILE:-$HOME/.local/state/claude-tmp-alert/last-notified}"
+THRESHOLDS_GIB=(48 32 16)
+
+mkdir -p "$(dirname "$STATE_FILE")"
+
+[[ -d "$DIR" ]] || exit 0
+
+size_bytes=$(du -sb "$DIR" | cut -f1)
+gib=$((1024 * 1024 * 1024))
+
+current=""
+for t in "${THRESHOLDS_GIB[@]}"; do
+    if (( size_bytes >= t * gib )); then
+        current="$t"
+        break
+    fi
+done
+
+if [[ -z "$current" ]]; then
+    rm -f "$STATE_FILE"
+    exit 0
+fi
+
+last=""
+[[ -f "$STATE_FILE" ]] && last=$(<"$STATE_FILE")
+[[ "$current" == "$last" ]] && exit 0
+
+echo "$current" > "$STATE_FILE"
+
+urgency="normal"
+(( current >= 48 )) && urgency="critical"
+
+size_human=$(numfmt --to=iec --suffix=B "$size_bytes")
+notify-send -u "$urgency" -a "claude-tmp" "Claude tmp dir over ${current}GiB" "$DIR is now $size_human"

@@ -85,6 +85,9 @@ alias cb='cargo build'
 alias cr='cargo run'
 alias ct='cargo test'
 
+# Claude Code: keep its tmp dir off tmpfs /tmp so it doesn't eat RAM
+export CLAUDE_CODE_TMPDIR="$HOME/.claude-tmp"
+
 # Misc
 alias rb='glow -p'
 alias cldev='claude --permission-mode acceptEdits "/good-dev"'

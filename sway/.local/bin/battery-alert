@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Notify once per threshold as battery discharges through 20/15/10/5%.
+set -euo pipefail
+
+BAT="${BATTERY_ALERT_DEVICE:-/sys/class/power_supply/BAT0}"
+STATE_FILE="${BATTERY_ALERT_STATE_FILE:-$HOME/.local/state/battery-alert/last-notified}"
+THRESHOLDS=(5 10 15 20)
+
+mkdir -p "$(dirname "$STATE_FILE")"
+
+capacity=$(<"$BAT/capacity")
+status=$(<"$BAT/status")
+
+if [[ "$status" != "Discharging" ]]; then
+    rm -f "$STATE_FILE"
+    exit 0
+fi
+
+current=""
+for t in "${THRESHOLDS[@]}"; do
+    if (( capacity <= t )); then
+        current="$t"
+        break
+    fi
+done
+
+[[ -z "$current" ]] && exit 0
+
+last=""
+[[ -f "$STATE_FILE" ]] && last=$(<"$STATE_FILE")
+[[ "$current" == "$last" ]] && exit 0
+
+echo "$current" > "$STATE_FILE"
+notify-send -u critical -a "battery" "Battery low: ${capacity}%" "Plug in the charger."
