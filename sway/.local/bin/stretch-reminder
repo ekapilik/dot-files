@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+notify-send -a "stretch-reminder" "Stretch break" "Stand up, stretch your legs, and drink some water."

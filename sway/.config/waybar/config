@@ -3,7 +3,7 @@
     "position": "top",
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-center": ["sway/window"],
-    "modules-right": ["tray", "pulseaudio", "network", "custom/netspeed", "cpu", "memory", "custom/uptime", "battery", "custom/clock"],
+    "modules-right": ["tray", "pulseaudio", "network", "custom/netspeed", "cpu", "memory", "disk", "custom/uptime", "battery", "custom/clock"],
 
     "sway/workspaces": {
         "disable-scroll": true
@@ -17,6 +17,17 @@
     "memory": {
         "format": "󰍛 {percentage}% 󰾴 {swapPercentage}%",
         "interval": 5
+    },
+
+    "disk": {
+        "path": "/",
+        "format": "󰋊 {percentage_used}%",
+        "interval": 30,
+        "states": {
+            "warning": 80,
+            "critical": 95
+        },
+        "tooltip-format": "{used} used / {total} ({free} free)"
     },
 
     "custom/uptime": {
@@ -61,8 +72,11 @@
     },
 
     "custom/clock": {
-        "exec": "date +'%Y-%m-%d %H:%M'",
+        "exec": "~/.config/waybar/scripts/clock.sh",
+        "on-click": "notify-send -t 5000 'World clock' \"$(~/.config/waybar/scripts/clock.sh | jq -r .tooltip)\"",
+        "return-type": "json",
         "interval": 30,
-        "format": "{}"
+        "format": "{}",
+        "tooltip": true
     }
 }

@@ -1,0 +1,6 @@
+[Unit]
+Description=Remind to stretch legs and drink water
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/stretch-reminder

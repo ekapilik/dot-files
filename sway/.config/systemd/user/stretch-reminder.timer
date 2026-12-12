@@ -1,0 +1,10 @@
+[Unit]
+Description=Stretch/water reminder at a random time each hour, 9am-5pm
+
+[Timer]
+OnCalendar=*-*-* 09,10,11,12,13,14,15,16:00:00
+RandomizedDelaySec=3600
+Persistent=false
+
+[Install]
+WantedBy=timers.target

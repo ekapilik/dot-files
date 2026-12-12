@@ -4,3 +4,6 @@
 [submodule "claude/.claude/skill-repos/mattpocock-skills"]
 	path = claude/.claude/skill-repos/mattpocock-skills
 	url = git@github.com:mattpocock/skills.git
+[submodule "claude/.claude/skill-repos/night-shift"]
+	path = claude/.claude/skill-repos/night-shift
+	url = git@github.com:ppuliu/night-shift.git

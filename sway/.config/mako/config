@@ -5,3 +5,8 @@ background-color=#cc2222
 text-color=#ffffff
 border-color=#ff4444
 default-timeout=0
+
+[app-name=stretch-reminder]
+background-color=#1b5e20
+text-color=#ffffff
+border-color=#4caf50

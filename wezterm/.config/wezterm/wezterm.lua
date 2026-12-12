@@ -183,4 +183,13 @@ table.insert(config.keys, {
   },
 })
 
+-- Work-only overrides: ~/.hmnd-eric/wezterm.lua only exists on the work
+-- machine, so this stays a no-op everywhere else.
+local work_overrides = os.getenv 'HOME' .. '/.hmnd-eric/wezterm.lua'
+local f = io.open(work_overrides, 'r')
+if f then
+  f:close()
+  dofile(work_overrides)(config)
+end
+
 return config

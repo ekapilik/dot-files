@@ -1,0 +1,172 @@
+% eli10deep lecture template — preamble is fixed style, body is what changes per topic.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+
+% ---- palette ----
+\definecolor{accent}{HTML}{2C5AA0}      % section headers, TOC/links, box borders
+\definecolor{calloutbg}{HTML}{EAF1FB}   % light blue box background
+\definecolor{codebg}{HTML}{F2F8F0}      % light green code background
+
+% ---- section styling ----
+\titleformat{\section}{\bfseries\color{accent}\Large}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\bfseries\color{accent}\large}{\thesubsection}{0.6em}{}
+
+% ---- callout box for "in one sentence" / key formula boxes ----
+\newtcolorbox{keybox}[1][]{%
+  colback=calloutbg, colframe=accent!60, boxrule=0.6pt, arc=2mm,
+  left=6pt, right=6pt, top=5pt, bottom=5pt, #1
+}
+
+% ---- code listing style ----
+\lstdefinestyle{code}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{teal}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{orange!70!black},
+  showstringspaces=false,
+  breaklines=true,
+  xleftmargin=8pt, xrightmargin=8pt,
+  framexleftmargin=6pt,
+  aboveskip=8pt, belowskip=8pt,
+}
+\lstset{style=code, language=Python}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+% ---- title block ----
+\begin{center}
+  {\LARGE\bfseries TOPIC TITLE:\\[2pt] Subtitle Describing The Specific Angle}\\[10pt]
+  {\large An educational lecture}\\[4pt]
+  {\large Month Year}
+\end{center}
+
+\begin{abstract}
+One paragraph: the problem in plain terms, the naive/wrong way people reach for first and
+why it falls short, the elegant idea this lecture builds, and what the lecture will do
+(derive it, work a concrete example, compare it to the naive way, close with practical
+guidance). This is the ELI10 hook — a smart 10-year-old should follow every sentence.
+\end{abstract}
+
+\tableofcontents
+
+\section{The problem}
+Motivate with a concrete, visualizable failure of the naive/obvious approach. Ground it in
+a specific scenario (a measurement, a signal, a dataset) rather than abstract generalities.
+End the section by naming precisely what goes wrong and why (the mechanism of the failure,
+not just "it doesn't work").
+
+\section{The core idea}
+\begin{keybox}
+\textbf{Idea in one sentence.} State the whole technique in one or two sentences, as if
+explaining it to a bright 10-year-old — plain nouns and verbs, no jargon.
+\end{keybox}
+
+Follow the callout with a concrete analogy (dots on graph paper, a see-saw, a recipe — pick
+whichever maps most directly onto the real mechanism, not a decorative one) and reference the
+intuition figure (Figure~\ref{fig:intuition}). Name the 1-2 properties that fall out of the
+idea immediately and matter later.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig1_intuition.pdf}
+  \caption{One-line description of what the figure shows and what to notice in it.}
+  \label{fig:intuition}
+\end{figure}
+
+\section{Why/how it works: the mechanism}
+Derive the key mechanism from scratch, in the smallest concrete case that is still real (not
+the fully general case — save that for a remark). Show the actual arithmetic/formula, not
+just a description of it.
+
+\begin{keybox}
+\textbf{Named result:}
+\[
+  \text{concrete formula in the smallest real case}
+\]
+\end{keybox}
+
+Add 2-3 short remarks that generalize or flag a common gotcha (a sign convention, an
+off-by-one, a library quirk) — these are the details that separate "read about it" from
+"can actually use it."
+
+\section{Comparison: this idea vs. the naive baseline}
+One figure, same conditions, both approaches overlaid, so the reader can see the difference
+rather than be told about it (Figure~\ref{fig:compare}).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig2_compare.pdf}
+  \caption{What each curve is, and the one property being demonstrated.}
+  \label{fig:compare}
+\end{figure}
+
+\section{The main event: full behavior}
+The richest figure in the lecture: 2-3 approaches on a realistic case, ideally with visible
+ground truth (Figure~\ref{fig:main}). Distill the comparison into named, bolded
+observations — one per approach — then state the honest caveat/limitation of the technique
+being taught (every real technique has one; naming it is what makes the lecture trustworthy).
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig3_main.pdf}
+  \caption{Top/bottom or side-by-side panels naming what each shows.}
+  \label{fig:main}
+\end{figure}
+
+\section{Choosing the parameters}
+Every technique has 1-2 knobs that trade off against each other (bias vs. variance, speed vs.
+accuracy, simplicity vs. flexibility). Show a figure with the knob set too low, about right,
+and too high (Figure~\ref{fig:tuning}), then give a practical rule of thumb for picking it.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{fig4_tuning.pdf}
+  \caption{Three regimes of the main knob and what each looks like.}
+  \label{fig:tuning}
+\end{figure}
+
+\section{An alternate lens (optional)}
+Only include this section if the topic has a genuinely different, illuminating way to view
+the same tradeoff (e.g. time domain vs. frequency domain, or geometric vs. algebraic). Skip
+it entirely rather than force one.
+
+\section{Practice}
+A short, runnable code snippet in the language the audience will actually use, plus the one
+or two gotchas an implementer hits first (units, sign conventions, argument defaults).
+
+\begin{lstlisting}
+# minimal, runnable, in the reader's actual language/library
+\end{lstlisting}
+
+\subsection*{Summary}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+ & \textbf{Naive/baseline approach} & \textbf{This technique} \\
+\midrule
+Dimension 1 & \dots & \dots \\
+Dimension 2 & \dots & \dots \\
+Dimension 3 & \dots & \dots \\
+Best regime & \dots & \dots \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bigskip
+\textit{Reference: Author, ``Title,'' Venue, Year.}
+
+\end{document}

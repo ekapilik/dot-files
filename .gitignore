@@ -7,3 +7,8 @@ nvim/.config/pulse/
 nvim/.config/uv/
 nvim/.config/viewnior/
 nvim/.config/vlc/
+claude/.claude/skills/.trash/
+claude/.claude/skills/synced/
+claude/.claude/skills/disk-cleanup-worktrees
+claude/.claude/skills/goal-updates
+claude/.claude/skills/meeting-watch
